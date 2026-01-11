@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Letter</title>
+<style>
+  body {
+    font-family: "Courier New", Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px;
+    background-color: #f4f4f4;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .code-boxes {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+  }
+
+  .code-boxes input {
+    width: 30px;
+    height: 40px;
+    text-align: center;
+    font-size: 24px;
+    border: 2px solid #333;
+    border-radius: 4px;
+  }
+
+  #feedback {
+    color: red;
+    margin-bottom: 20px;
+  }
+
+  #letter {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    background-color: #fff;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<h2>Enter Code</h2>
+
+<div class="code-boxes">
+  <input type="text" maxlength="1" id="d1">
+  <input type="text" maxlength="1" id="d2">
+  <input type="text" maxlength="1" id="d3">
+  <input type="text" maxlength="1" id="d4">
+  <input type="text" maxlength="1" id="d5">
+  <input type="text" maxlength="1" id="d6">
+  <input type="text" maxlength="1" id="d7">
+  <input type="text" maxlength="1" id="d8">
+  <input type="text" maxlength="1" id="d9">
+  <input type="text" maxlength="1" id="d10">
+  <input type="text" maxlength="1" id="d11">
+  <input type="text" maxlength="1" id="d12">
+</div>
+
+<button onclick="checkCode()">Submit</button>
+<p id="feedback"></p>
+
+<div id="letter">
+  <p><strong>Dear Mrs. Robinson,</strong></p>
+
+  <p>It’s your birthday, but I’m not celebrating how old you are. I’m celebrating how wonderful you are. I hope you know how important you are—not just to me, but to everyone who is lucky enough to know you. There is something so special about the way you exist in this world. You make people feel seen. You make people feel safe. And you make people feel like they matter.</p>
+
+  <p>It’s usually difficult for me to share my ideas, my thoughts, and my struggles—not because I don’t want connection, but because I learned early on what it feels like to be misunderstood and judged in my own home. Keeping people out always felt less risky than being hurt again. But you are one of the few people I’ve allowed myself to trust. Maybe not perfectly, maybe not all at once, but more than almost anyone else. And that means more than you’ll ever know.</p>
+
+  <p>I don’t think I can ever truly put into words how much you mean to me, but I want to try. You’ve become someone I consider a parental figure in my life. With you, I’ve been able to share things I wish I could have shared with my own parents. I talk to you about stupid boys, drama, gossip, and other bullshit. You listen—really listen—and you never make me feel like my feelings are too much or too small. You make it so easy to open up, and that is a rare and beautiful gift.</p>
+
+  <p>Spending time with you, even if we’re just sitting in silence while you’re dealing with people micromanaging you, makes me feel what it’s like to have a present mom. You allow me to do little things that I wish I could do for my own mom but can’t, like making gifts. Every time you show off your bedazzled Stanley cup, I get embarrassed… but I also get so happy. Because you appreciate it. You see the love behind it. And that’s all I’ve ever wanted—to give love and have it actually be received.</p>
+
+  <p>I hope you like the gifts I got you this year. And just so you know, I absolutely refuse to feed into your coffee addiction like I did last year—hence the Mio. I need you drinking water, even if it’s concerningly flavored. Your kids need you alive and hydrated.</p>
+
+  <p>Thank you for believing in me when I didn’t believe in myself. Thank you for always inviting my presence instead of tolerating it. Thank you for being the kind of teacher that students feel safe enough to open up to—because there is a reason people come to you with their struggles. You make it easy. You make it feel okay to be human.</p>
+
+  <p>If life were a function, you’d be the asymptote keeping me from going off the graph entirely. Hook ’em, and thank you for being my constant. Happy 56th Birthday ;)</p>
+
+  <p><strong>Toodles,<br>Dipshit Tami.</strong></p>
+</div>
+
+<script>
+function checkCode() {
+  const inputs = [];
+  for (let i = 1; i <= 12; i++) {
+    inputs.push(document.getElementById('d' + i).value);
+  }
+
+  const enteredCode = inputs.join('');
+  const correctCode = "1.7182818285";
+
+  const feedback = document.getElementById('feedback');
+
+  if (enteredCode === correctCode) {
+    document.getElementById('letter').style.display = 'block';
+    feedback.textContent = "";
+  } else {
+    feedback.textContent = "Incorrect code. Try again!";
+    document.getElementById('letter').style.display = 'none';
+  }
+}
+</script>
+
+</body>
+</html>
